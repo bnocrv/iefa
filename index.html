@@ -48,15 +48,13 @@ section>div{max-width:980px;margin:0 auto}
 .abertura{min-height:100svh;display:grid;align-items:center;background-size:cover;background-position:center}
 .abertura>div{width:100%}
 .sobre-titulo{font:500 1.1rem var(--titulo);text-transform:uppercase;letter-spacing:.3em;color:var(--verde);margin-bottom:18px}
-.digitando{min-height:3.4em;margin-top:24px;font:500 1.15rem var(--titulo);letter-spacing:.04em}
+.digitando{min-height:3.4em;margin-top:24px;font:500 clamp(1.3rem,4.5vw,1.8rem) var(--titulo);letter-spacing:.04em}
 .digitando span::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:4px;vertical-align:-.15em;background:var(--verde);animation:piscar 1s steps(1) infinite}
 
 /* 5. Componentes */
 .botoes{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
 .botao{min-width:220px;padding:13px 24px;border:1px solid var(--texto);background:none;color:var(--texto);font:600 1rem var(--titulo);text-transform:uppercase;letter-spacing:.1em;text-align:center;text-decoration:none;cursor:pointer}
 .botao.cheio,.botao:hover{background:var(--texto);color:var(--fundo)}
-.proximo{margin-top:40px;padding:18px;border-block:1px solid var(--linha)}
-.proximo b{display:block;font:600 1.4rem var(--titulo);text-transform:uppercase}
 .mural{display:flex;gap:20px;margin-top:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--verde) var(--linha);padding:4px 2px 14px;touch-action:pan-x}
 .mural .recado{flex:0 0 min(100%,360px);scroll-snap-align:center}
 .controles-mural{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:18px}
@@ -134,7 +132,7 @@ footer img{width:100px;margin:0 auto 12px;opacity:.7}
 
 <aside class="lateral" id="menu">
   <a class="marca" href="#inicio"><img data-img="logo" alt="">
-    <span><b>Família Ágape</b><small>Igreja Evangélica</small></span></a>
+    <span><b>Igreja Evangélica</b><small>Família Ágape</small></span></a>
   <nav aria-label="Menu principal">
     <a href="#inicio">Início</a>
     <a href="#mural">Mural de recados</a>
@@ -155,7 +153,6 @@ footer img{width:100px;margin:0 auto 12px;opacity:.7}
     <h1 id="nome">Família Ágape</h1>
     <p class="digitando" aria-hidden="true"><span id="digitar"></span></p>
     <p class="suave">Venha nos fazer uma visita. Será uma alegria receber você.</p>
-    <div class="proximo" id="proximo" hidden></div>
   </div></section>
 
   <section id="mural"><div>
@@ -343,21 +340,6 @@ $("#lista-equipe").innerHTML = cartoes(EQUIPE);
 $("#lista-cultos").innerHTML = CULTOS.map(c => `
   <li><h3>${c.dia}</h3><span class="hora">${c.inicio}</span>
   <b>${c.nome}</b></li>`).join("");
-
-/* Próximo encontro (usa o relógio de quem visita) */
-(function(){
-  const agora = new Date();
-  const hora = agora.toTimeString().slice(0,5);
-  for(let d = 0; d <= 7; d++){
-    const semana = (agora.getDay() + d) % 7;
-    const c = CULTOS.find(c => c.semana === semana && (d > 0 || hora < c.fim));
-    if(!c) continue;
-    const quando = d === 0 ? "Hoje" : d === 1 ? "Amanhã" : c.dia;
-    $("#proximo").innerHTML = `<span class="suave">Próximo encontro</span><b>${quando}, ${c.inicio}: ${c.nome}</b>`;
-    $("#proximo").hidden = false;
-    break;
-  }
-})();
 
 /* Foto da abertura, se houver */
 if(IMAGENS.capa) $("#inicio").style.backgroundImage =
